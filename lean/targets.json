@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235533-9086-WuA227244ConjectureFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $m$, let $a(m)$ be the least prime factor of the integer\n\n$$G(m)=(2^{2^m}+1)\\,2^{2^{2^m}}-1.$$\n\nProve that $a(168n+43)=59$ for every natural number $n$ with $n\\bmod 55\\ne 26$.",
+          "title": "Wu’s fourth conjecture on the least prime factor in OEIS A227244",
+          "value": "The conjecture determines the least prime factor of a nested exponential integer along an unbounded arithmetic progression, with a single residue class excluded from its parameter."
+        },
+        "zh": {
+          "statement": "对每个自然数 $m$，令 $a(m)$ 为下列整数的最小素因子。\n\n$$G(m)=(2^{2^m}+1)\\,2^{2^{2^m}}-1.$$\n\n证明对每个满足 $n\\bmod 55\\ne 26$ 的自然数 $n$，都有 $a(168n+43)=59$。",
+          "title": "Chai Wah Wu 关于 OEIS A227244 最小素因子的第四猜想",
+          "value": "该猜想确定了一条无上界的等差数列所对应的嵌套指数整数的最小素因子，并从参数中排除一个同余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "OEIS A227244, sequence name and the fourth conjecture in Chai Wah Wu’s formula entry dated July 10, 2026.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed the conjecture in OEIS. The Trureturing project supplied a Lean proof of the full conjecture.",
+        "revision": "51210d87064757590541eae6e27347cdf0692fc0",
+        "sha256": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232"
+      },
+      "state": "preparing",
+      "target_digest": "1b98ccace3dfa0518c659868bd48311528088ba2f2a6405ff562dbbcb1a1ddbf"
+    }
+  }
 }
