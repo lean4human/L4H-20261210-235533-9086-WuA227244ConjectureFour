@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $m$, let $a(m)$ be the least prime factor of the integer\n\n$$G(m)=(2^{2^m}+1)\\,2^{2^{2^m}}-1.$$",
+      "id": "sequence-definition",
+      "lean_fragment": "    (59 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n      2 ^ (2 ^ (2 ^ (168*n+43))) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(168n+43)=59$ for every natural number $n$ with $n\\bmod 55\\ne 26$.",
+      "id": "natural-domain-and-residue",
+      "lean_fragment": "  ∀ n : ℕ, n % 55 ≠ 26 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(168n+43)=59$ for every natural number $n$ with $n\\bmod 55\\ne 26$.",
+      "id": "progression-index",
+      "lean_fragment": "    (59 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n      2 ^ (2 ^ (2 ^ (168*n+43))) - 1) ∧\n    ∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n        2 ^ (2 ^ (2 ^ (168*n+43))) - 1) → 59 ≤ q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(168n+43)=59$ for every natural number $n$ with $n\\bmod 55\\ne 26$.",
+      "id": "prime-divisor-59",
+      "lean_fragment": "    Nat.Prime 59 ∧\n    (59 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n      2 ^ (2 ^ (2 ^ (168*n+43))) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each natural number $m$, let $a(m)$ be the least prime factor of the integer\n\n$$G(m)=(2^{2^m}+1)\\,2^{2^{2^m}}-1.$$\n\nProve that $a(168n+43)=59$ for every natural number $n$ with $n\\bmod 55\\ne 26$.",
+      "id": "least-prime-divisor",
+      "lean_fragment": "    ∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n        2 ^ (2 ^ (2 ^ (168*n+43))) - 1) → 59 ≤ q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-51210d87064757590541eae6e27347cdf0692fc0",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states that fifty-nine is prime, divides the specified integer, and is at most every prime divisor of that integer for every allowed natural parameter. It preserves the two power towers and the final integer subtraction from the sequence definition.",
+      "credit": "Chai Wah Wu posed the fourth conjecture in the formula section of OEIS A227244 on July 10, 2026. The Trureturing project supplied the Lean proof of the complete conjecture, presented as Theorem 1.6 in its Blueprint.",
+      "motivation": "Wu’s fourth conjecture asks for the least prime factor of integers built from nested powers of two. The indices start at forty-three and advance by one hundred sixty-eight as the parameter runs over the natural numbers. The parameter class with remainder twenty-six modulo fifty-five is excluded.",
+      "statement": "For each natural number $m$, let $a(m)$ be the least prime factor of the integer\n\n$$G(m)=(2^{2^m}+1)\\,2^{2^{2^m}}-1.$$\n\nProve that $a(168n+43)=59$ for every natural number $n$ with $n\\bmod 55\\ne 26$.",
+      "title": "Wu’s fourth conjecture on the least prime factor in OEIS A227244"
+    },
+    "zh": {
+      "contribution": "形式化命题断言，对每个允许的自然数参数，五十九为素数，整除相应的整数，且不大于该整数的每个素因子。两处嵌套幂和最后的整数减法均忠实于数列定义。",
+      "credit": "Chai Wah Wu 于 2026 年 7 月 10 日在 OEIS A227244 的公式栏提出第四猜想。Trureturing 项目给出了覆盖整个猜想的 Lean 证明，见配套 Blueprint 的定理 1.6。",
+      "motivation": "吴的第四猜想询问由二的嵌套幂构成的整数的最小素因子。所取下标从四十三开始，随自然数参数每增加一而增加一百六十八，参数排除模五十五余二十六的同余类。",
+      "statement": "对每个自然数 $m$，令 $a(m)$ 为下列整数的最小素因子。\n\n$$G(m)=(2^{2^m}+1)\\,2^{2^{2^m}}-1.$$\n\n证明对每个满足 $n\\bmod 55\\ne 26$ 的自然数 $n$，都有 $a(168n+43)=59$。",
+      "title": "Chai Wah Wu 关于 OEIS A227244 最小素因子的第四猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235533-9086-WuA227244ConjectureFour",
+  "review_scope": {
+    "boundary_cases": "At parameter zero the index is forty-three, which OEIS lists as an example with value fifty-nine. Parameters twenty-six and eighty-one are excluded. The next parameter in each case is included.",
+    "correspondence": {
+      "conclusion": "The least prime factor is fifty-nine. The target asserts its primality and divisibility, then compares it with every natural prime divisor of the same integer.",
+      "correspondence": "Both divisibility clauses substitute the index with step one hundred sixty-eight and offset forty-three into the sequence definition. Their conjunction with primality and the lower bound expresses the original equality.",
+      "definitions": "Take two to the sequence index, then raise two to this value to obtain the inner power. Add one to the inner power for the first factor, and raise two to the inner power for the second. Multiply these factors and subtract one in the integers. The target uses this expression literally in both divisibility clauses.",
+      "hypotheses": "For each natural parameter including zero, the target assumes that the remainder modulo fifty-five differs from twenty-six, exactly as the source states.",
+      "reviewer": "site-review-Guh60Qz5p3lT49skW97Cx8pVQqhiRPExWPqbOLdj-iY",
+      "scope": "This is the complete fourth conjecture for an unbounded natural parameter with its original exclusion. The other numbered conjectures have their own progressions and positions in the same OEIS entry.",
+      "source_statement": "The sequence name in OEIS A227244 defines the least prime factor sequence. Wu’s July 10, 2026 formula entry gives the fourth conjecture with the same progression, value and unique excluded residue class."
+    },
+    "dependencies": "Mathlib supplies natural primality, powers and modulus, integer arithmetic and divisibility. The frozen target uses these definitions directly. The separate solution imports the matching Trureturing theorem.",
+    "domains": "The sequence index, progression parameter, all exponents and compared primes are natural numbers. The powered bases, product, final subtraction and divisibility are in the integers.",
+    "nonvacuity": "Parameter zero satisfies the remainder condition. Multiples of fifty-five provide infinitely many allowed parameters. Both factors before subtraction are at least three and four respectively, so every sequence input has a least prime factor.",
+    "preparer": "site-publication-51210d87064757590541eae6e27347cdf0692fc0",
+    "reviewer": "site-review-Guh60Qz5p3lT49skW97Cx8pVQqhiRPExWPqbOLdj-iY",
+    "source_sha256": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232",
+    "target_digest": "1b98ccace3dfa0518c659868bd48311528088ba2f2a6405ff562dbbcb1a1ddbf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "OEIS A227244, sequence name and the fourth conjecture in Chai Wah Wu’s formula entry dated July 10, 2026.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed the conjecture in OEIS. The Trureturing project supplied a Lean proof of the full conjecture.",
+    "revision": "51210d87064757590541eae6e27347cdf0692fc0",
+    "sha256": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232"
+  },
+  "source_digest": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232",
+  "sources": {
+    "README.md": {
+      "sha256": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n % 55 ≠ 26 →\n    Nat.Prime 59 ∧\n    (59 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n      2 ^ (2 ^ (2 ^ (168*n+43))) - 1) ∧\n    ∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (168*n+43)) + 1) *\n        2 ^ (2 ^ (2 ^ (168*n+43))) - 1) → 59 ≤ q\n",
+    "state": "preparing",
+    "target_digest": "1b98ccace3dfa0518c659868bd48311528088ba2f2a6405ff562dbbcb1a1ddbf"
+  },
+  "target_id": "proposition"
+}

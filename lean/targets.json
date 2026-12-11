@@ -24,6 +24,30 @@
           "value": "该猜想确定了一条无上界的等差数列所对应的嵌套指数整数的最小素因子，并从参数中排除一个同余类。"
         }
       },
+      "review": {
+        "boundary_cases": "At parameter zero the index is forty-three, which OEIS lists as an example with value fifty-nine. Parameters twenty-six and eighty-one are excluded. The next parameter in each case is included.",
+        "correspondence": {
+          "conclusion": "The least prime factor is fifty-nine. The target asserts its primality and divisibility, then compares it with every natural prime divisor of the same integer.",
+          "correspondence": "Both divisibility clauses substitute the index with step one hundred sixty-eight and offset forty-three into the sequence definition. Their conjunction with primality and the lower bound expresses the original equality.",
+          "definitions": "Take two to the sequence index, then raise two to this value to obtain the inner power. Add one to the inner power for the first factor, and raise two to the inner power for the second. Multiply these factors and subtract one in the integers. The target uses this expression literally in both divisibility clauses.",
+          "hypotheses": "For each natural parameter including zero, the target assumes that the remainder modulo fifty-five differs from twenty-six, exactly as the source states.",
+          "reviewer": "site-review-Guh60Qz5p3lT49skW97Cx8pVQqhiRPExWPqbOLdj-iY",
+          "scope": "This is the complete fourth conjecture for an unbounded natural parameter with its original exclusion. The other numbered conjectures have their own progressions and positions in the same OEIS entry.",
+          "source_statement": "The sequence name in OEIS A227244 defines the least prime factor sequence. Wu’s July 10, 2026 formula entry gives the fourth conjecture with the same progression, value and unique excluded residue class."
+        },
+        "dependencies": "Mathlib supplies natural primality, powers and modulus, integer arithmetic and divisibility. The frozen target uses these definitions directly. The separate solution imports the matching Trureturing theorem.",
+        "domains": "The sequence index, progression parameter, all exponents and compared primes are natural numbers. The powered bases, product, final subtraction and divisibility are in the integers.",
+        "evidence": {
+          "audit_sha256": "695c427f051004083dab463840fd4a15c79f62b8937b2a9697d08e36c419c838",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3725ff0971e04a500e216d2678c1a59a29f98efbcdd9ea26f096bed55ba53fda"
+        },
+        "nonvacuity": "Parameter zero satisfies the remainder condition. Multiples of fifty-five provide infinitely many allowed parameters. Both factors before subtraction are at least three and four respectively, so every sequence input has a least prime factor.",
+        "preparer": "site-publication-51210d87064757590541eae6e27347cdf0692fc0",
+        "reviewer": "site-review-Guh60Qz5p3lT49skW97Cx8pVQqhiRPExWPqbOLdj-iY",
+        "source_sha256": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232",
+        "target_digest": "1b98ccace3dfa0518c659868bd48311528088ba2f2a6405ff562dbbcb1a1ddbf"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "51210d87064757590541eae6e27347cdf0692fc0",
         "sha256": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1b98ccace3dfa0518c659868bd48311528088ba2f2a6405ff562dbbcb1a1ddbf"
     }
   }
