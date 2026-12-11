@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At sequence index zero the expression gives eleven. At progression parameter zero the substituted sequence index is forty-three, and both power towers have this same input.",
+      "clause": "sequence-definition",
+      "conclusion": "The integer inside the divisibility condition for fifty-nine is the integer whose least prime factor is specified by the source. The same integer occurs for the comparison divisor.",
+      "definitions": "Take two to the sequence index, then raise two to this value to obtain the inner power. Add one to the inner power for the first factor, and raise two to the inner power for the second. Multiply these factors and subtract one in the integers.",
+      "dependencies": "Natural exponentiation gives the exponents, and the typed integer base fixes the outer product and subtraction in the integers in both clauses.",
+      "hypotheses": "The source definition is valid for every natural index. The original residue exclusion governs the conjecture about the values of the sequence.",
+      "nonvacuity": "Every natural index gives first and second factors at least three and four, respectively. The resulting integer is at least eleven and has a least prime factor.",
+      "quantifiers": "The definition applies at every natural sequence index. Both target occurrences instantiate it at the index formed from the universally quantified natural parameter.",
+      "scope_and_credit": "The integer expression comes from the Name line of OEIS A227244. The fourth conjecture about its sequence of least prime factors is attributed to Chai Wah Wu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and fifty-five have remainder zero and are included. Twenty-six and eighty-one have remainder twenty-six and are excluded.",
+      "clause": "natural-domain-and-residue",
+      "conclusion": "The implication obliges the entire least-prime-divisor conjunction for every parameter satisfying the source condition.",
+      "definitions": "The percent operation on natural numbers returns the remainder on division by fifty-five. The inequality of that remainder with twenty-six supplies the antecedent.",
+      "dependencies": "The binder and the modulus use natural numbers from Lean and Mathlib. The modulus is the positive literal fifty-five.",
+      "hypotheses": "The allowed domain is exactly the set of nonnegative integers whose remainder modulo fifty-five differs from twenty-six.",
+      "nonvacuity": "The antecedent holds at zero and at every multiple of fifty-five, so it holds at arbitrarily large natural parameters.",
+      "quantifiers": "The initial universal binder ranges over all natural parameters. It includes zero and supplies the parameter for every part of the asserted least-prime-divisor conclusion.",
+      "scope_and_credit": "The quantifier and residue exclusion are explicit in Wu’s July 10, 2026 fourth conjecture. The Blueprint discusses the excluded class separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two parameters give indices forty-three and two hundred eleven. The step is positive and the indices are unbounded on the allowed domain.",
+      "clause": "progression-index",
+      "conclusion": "The two clauses about prime divisors concern the same member of the progression, with step one hundred sixty-eight and offset forty-three.",
+      "definitions": "Natural multiplication by one hundred sixty-eight followed by addition of forty-three determines the index in both exponent towers of both divisibility statements.",
+      "dependencies": "Natural arithmetic defines the index before exponentiation. The integer divisibility statements reuse that exact natural index.",
+      "hypotheses": "The residue exclusion applies to the original progression parameter, as stated in the source and enforced before substituting the index.",
+      "nonvacuity": "The index is defined for every natural parameter, and parameter zero gives the separately listed OEIS term at index forty-three.",
+      "quantifiers": "Every allowed natural parameter gives one natural sequence index. The inner universal comparison of prime divisors keeps this index fixed.",
+      "scope_and_credit": "The progression is part of the fourth conjecture in Wu’s OEIS formula entry. The first three numbered conjectures specify different progressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime divisor claim includes the case of parameter zero, where the source lists fifty-nine as the least prime factor of the term at index forty-three.",
+      "clause": "prime-divisor-59",
+      "conclusion": "Fifty-nine is itself a prime divisor of the exact integer at the specified index, as required by the equality in the original question.",
+      "definitions": "The natural prime fifty-nine is explicitly cast to an integer for the divisibility relation on the product of the two powers with the first factor adjusted by one and the final subtraction.",
+      "dependencies": "Natural primality and integer divisibility are standard Mathlib predicates. The comparison of other divisors is a further conjunct in the same target.",
+      "hypotheses": "These conjuncts follow the original modulo exclusion in the implication and require no additional domain assumptions.",
+      "nonvacuity": "The first two conjuncts explicitly exhibit a prime divisor for every permitted parameter and give a witness for the subsequent comparison.",
+      "quantifiers": "For each allowed natural parameter, the first conjunct asserts natural primality of fifty-nine and the second asserts its divisibility of the corresponding integer.",
+      "scope_and_credit": "The value fifty-nine belongs to Wu’s original conjecture. The fixed Trureturing theorem supplies the proof of the two witness conjuncts along with minimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fifty-nine satisfies the bound with equality. Smaller prime divisors would violate the bound anywhere in the allowed progression.",
+      "clause": "least-prime-divisor",
+      "conclusion": "Every such candidate is at least fifty-nine. Combined with the preceding primality and divisibility of fifty-nine, this gives the equality for the least prime factor.",
+      "definitions": "The candidate prime is cast to an integer to test divisibility of precisely the same nested-power integer. The resulting bound compares natural numbers.",
+      "dependencies": "The target spells out minimality directly using natural order. The primality and divisibility conjuncts provide membership in the same class of prime divisors.",
+      "hypotheses": "Only candidates that are prime and divide the integer at the given index trigger the comparison. The source residue restriction still applies to the outer parameter.",
+      "nonvacuity": "The preceding conjuncts supply fifty-nine as an actual prime divisor, so the universal comparison is over a class with a witness.",
+      "quantifiers": "Inside each allowed parameter, the target quantifies over every natural number and assumes both primality and divisibility before comparing that candidate with fifty-nine.",
+      "scope_and_credit": "This is the full least-prime-factor equality in the original fourth conjecture. Theorem 1.6 of the Trureturing Blueprint records the proof of that same assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3725ff0971e04a500e216d2678c1a59a29f98efbcdd9ea26f096bed55ba53fda",
+  "repository": "lean4human/L4H-20261210-235533-9086-WuA227244ConjectureFour",
+  "reviewer_operation": "site-review-Guh60Qz5p3lT49skW97Cx8pVQqhiRPExWPqbOLdj-iY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes both pieces of the OEIS source, namely the definition in the sequence name and the fourth conjecture in Wu’s formula entry. The target uses the complete integer formula at the stated progression index, quantifies over all natural parameters, and preserves the original residue condition. Its three concluding requirements characterize exactly the least prime factor stated in the source. The classification on the excluded class is a later consequence described in the Blueprint.",
+  "source_digest": "afa961eaa3fc26a529d9aa47d7beb1c378847634d27eb05ce0b565f5a0e6f232",
+  "target_id": "proposition"
+}
